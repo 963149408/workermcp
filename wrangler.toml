@@ -1,0 +1,14 @@
+name = "workermcp"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+[vars]
+# Grok 连接器中填写的客户端 ID (Client ID)
+# 也可以设为 "*" 以允许任意客户端 ID
+OAUTH_CLIENT_ID = "grok-mcp-client"
+
+# 本地开发时的默认签名密钥提示：生产环境请务必使用 `wrangler secret put OAUTH_SECRET` 设置强密钥
+# 可选 secrets (通过 `wrangler secret put` 设置):
+# - OAUTH_SECRET: 用于签名授权码和 JWT 令牌的密钥（强烈建议生产环境设置）
+# - OAUTH_CLIENT_SECRET: 如果需要校验客户端密钥，可设置此项；不设置则支持 PKCE 公开客户端
+# - AUTH_PASSWORD: 授权页面登录密码；不设置则显示一键授权按钮
